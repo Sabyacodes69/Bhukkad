@@ -4,9 +4,11 @@ from fastapi.staticfiles import StaticFiles
 from app.config import settings, UPLOAD_DIR
 from app.database import Base, engine
 from app.routes import auth, admin, owner, public
+from app.seed import ensure_super_admin
 
 # Development bootstrap. Use Alembic migrations for production.
 Base.metadata.create_all(bind=engine)
+ensure_super_admin()
 app = FastAPI(title=settings.app_name, version="1.0.0")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 origins = [x.strip() for x in settings.frontend_origins.split(",") if x.strip()]
