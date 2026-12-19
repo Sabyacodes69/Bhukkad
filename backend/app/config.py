@@ -1,7 +1,11 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
+if os.getenv("VERCEL"):
+    UPLOAD_DIR = Path("/tmp/bhukkad/uploads")
+else:
+    UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
 
 class Settings(BaseSettings):
     app_name: str = "Cafe QR POS"
